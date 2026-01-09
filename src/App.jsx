@@ -1,5 +1,4 @@
 /* eslint-disable jsx-a11y/accessible-emoji */
-import React from 'react';
 import cn from 'classnames';
 import { useState } from 'react';
 
@@ -42,6 +41,7 @@ export const App = () => {
       if (prevIds.includes(id)) {
         return prevIds.filter(item => item !== id);
       }
+
       return [...prevIds, id];
     });
   };
@@ -50,6 +50,7 @@ export const App = () => {
     if (column !== sortBy) {
       setSortBy(column);
       setSortOrder('asc');
+
       return;
     }
 
@@ -91,19 +92,36 @@ export const App = () => {
 
   if (sortBy && sortOrder) {
     visibleProducts = [...visibleProducts].sort((a, b) => {
-      let valA, valB;
+      let valA;
+      let valB;
 
       switch (sortBy) {
-        case 'id': valA = a.id; valB = b.id; break;
-        case 'name': valA = a.name; valB = b.name; break;
-        case 'category': valA = a.category?.title || ''; valB = b.category?.title || ''; break;
-        case 'user': valA = a.user?.name || ''; valB = b.user?.name || ''; break;
-        default: return 0;
+        case 'id':
+          valA = a.id;
+          valB = b.id;
+          break;
+        case 'name':
+          valA = a.name;
+          valB = b.name;
+          break;
+        case 'category':
+          valA = a.category?.title || '';
+          valB = b.category?.title || '';
+          break;
+        case 'user':
+          valA = a.user?.name || '';
+          valB = b.user?.name || '';
+          break;
+        default:
+          return 0;
       }
 
       if (sortOrder === 'asc') {
-        return typeof valA === 'number' ? valA - valB : valA.localeCompare(valB);
+        return typeof valA === 'number'
+          ? valA - valB
+          : valA.localeCompare(valB);
       }
+
       return typeof valA === 'number' ? valB - valA : valB.localeCompare(valA);
     });
   }

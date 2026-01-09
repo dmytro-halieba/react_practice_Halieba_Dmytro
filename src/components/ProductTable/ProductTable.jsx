@@ -6,6 +6,7 @@ export const ProductTable = ({ products, onSort, sortBy, sortOrder }) => {
     if (sortBy !== column) return 'fa-sort';
     if (sortOrder === 'asc') return 'fa-sort-up';
     if (sortOrder === 'desc') return 'fa-sort-down';
+
     return 'fa-sort';
   };
 
@@ -25,7 +26,10 @@ export const ProductTable = ({ products, onSort, sortBy, sortOrder }) => {
   ];
 
   return (
-    <table data-cy="ProductTable" className="table is-striped is-narrow is-fullwidth">
+    <table
+      data-cy="ProductTable"
+      className="table is-striped is-narrow is-fullwidth"
+    >
       <thead>
         <tr>
           {columns.map(column => (
